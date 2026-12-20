@@ -40,7 +40,7 @@ def main():
     schema_cache = {}
     for db_id in sorted(set(r["db_id"] for r in rows)):
         db_path = Path(args.db_root) / db_id / f"{db_id}.sqlite"
-        schema_cache[db_id] = get_db_schema(str(db_path), sample_rows=3)
+        schema_cache[db_id] = get_db_schema(str(db_path), sample_rows=1)
     print(f"Cached schemas for {len(schema_cache)} databases.")
 
     # 3. Load tokenizer and model in fp16 (optimal for Kaggle T4)
@@ -90,7 +90,7 @@ def main():
             return_tensors="pt",
             padding=True,
             truncation=True,
-            max_length=3584,
+            max_length=4096,
         ).to(model.device)
 
         with torch.no_grad():
