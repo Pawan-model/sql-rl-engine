@@ -17,7 +17,7 @@ class ExecResult:
 def _run_query(db_path: str, sql: str, out_queue: mp.Queue) -> None:
     start = time.perf_counter()
     try:
-        conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+        conn = sqlite3.connect(f"file:{db_path}?mode=ro&immutable=1", uri=True)
         cur = conn.cursor()
         cur.execute(sql)
         rows = cur.fetchall()

@@ -7,7 +7,7 @@ def get_db_schema(db_path: str, sample_rows: int = 3, max_val_len: int = 50) -> 
     if not Path(db_path).exists():
         raise FileNotFoundError(f"Database not found: {db_path}")
 
-    conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    conn = sqlite3.connect(f"file:{db_path}?mode=ro&immutable=1", uri=True)
     cur = conn.cursor()
 
     cur.execute(
