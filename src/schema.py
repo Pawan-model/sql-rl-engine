@@ -2,7 +2,7 @@ import sqlite3
 from pathlib import Path
 
 
-def get_db_schema(db_path: str, sample_rows: int = 3, max_val_len: int = 50) -> str:
+def get_db_schema(db_path: str, sample_rows: int = 1, max_val_len: int = 50) -> str:
     """Return CREATE TABLE DDLs plus compact sample rows for every table in a SQLite DB."""
     if not Path(db_path).exists():
         raise FileNotFoundError(f"Database not found: {db_path}")
